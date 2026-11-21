@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import Cookies from "js-cookie";
 import { authKeys, authQueries } from "../queries/auth.queries";
 import { authApi } from "../apis/auth.api";
 import { useNavigate } from "react-router-dom";
