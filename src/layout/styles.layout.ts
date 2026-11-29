@@ -16,7 +16,6 @@ export const siderStyle: React.CSSProperties = {
   height: "100vh",
 };
 
-// Không dùng được theme.useToken() (hook) ngoài component → lấy token tĩnh theo theme của app
 const token = theme.getDesignToken(appTheme);
 export const wrapperStyle: React.CSSProperties = {
   padding: 16,
@@ -24,13 +23,12 @@ export const wrapperStyle: React.CSSProperties = {
 };
 export const headerStyle: React.CSSProperties = {
   height: LAYOUT_CONSTANTS.HEADER_HEIGHT,
-  paddingInline: 48,
   backgroundColor: "#fff",
   borderRadius: 12,
 };
 export const contentStyle: React.CSSProperties = {
-    minHeight: `calc(100vh - ${LAYOUT_CONSTANTS.HEADER_HEIGHT + 32}px)`,
-    background: '#fff',
-    margin: "0 16px",
-    borderRadius: 12
-  };
+  minHeight: `calc(100vh - ${LAYOUT_CONSTANTS.HEADER_HEIGHT + 32}px)`,
+  background: "#fff",
+  margin: "0 16px",
+  borderRadius: 12,
+};

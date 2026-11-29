@@ -9,5 +9,9 @@ export const theme: ThemeConfig = {
       titleMarginBottom: "0px",
       titleMarginTop: "0px",
     },
+    Layout: {
+      siderBg: "#ffffff",
+      headerPadding: "20px",
+    },
   },
 };
