@@ -87,11 +87,12 @@ const LoginPage = () => {
   return isMobile ? (
     <div className="flex h-dvh flex-col overflow-hidden bg-white">
       <div className="h-[38dvh] w-full shrink-0 overflow-hidden">
-        <img
+        {/* <img
           src={loginImageMobile}
           alt="Login"
           className="block h-full w-full object-cover object-[50%_72%]"
-        />
+        /> */}
+        <div className="h-full w-full bg-gray-200"></div>
       </div>
       <div className="relative -mt-6 flex-1 overflow-y-auto rounded-t-3xl bg-white p-6 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <Typography.Title level={3} className="mb-1!">
@@ -107,12 +108,15 @@ const LoginPage = () => {
     <Row>
       <Col span={16}>
         <div className="h-screen p-5">
-          <Image
+          {/* <Image
             preview={false}
             src={loginImage}
             alt="Login"
-            className="w-full h-screen object-cover rounded-xl"
-          />
+            width={'100%'}
+            height={'100%'}
+            className="w-full h-full object-cover rounded-xl"
+          /> */}
+             <div className="h-full w-full bg-gray-200"></div>
         </div>
       </Col>
       <Col span={8}>
