@@ -31,4 +31,5 @@ export const contentStyle: React.CSSProperties = {
   background: "#fff",
   margin: "0 16px",
   borderRadius: 12,
+  padding: 20
 };

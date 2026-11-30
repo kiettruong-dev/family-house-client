@@ -13,5 +13,8 @@ export const theme: ThemeConfig = {
       siderBg: "#ffffff",
       headerPadding: "20px",
     },
+    Menu: {
+      lineWidth: 0
+    }
   },
 };

@@ -15,7 +15,7 @@ import {
   MdOutlineKeyboardDoubleArrowRight,
 } from "react-icons/md";
 import { useAuth } from "../hooks/useAuth.hook";
-import { LogoutOutlined, SettingOutlined } from "@ant-design/icons";
+import { SettingOutlined } from "@ant-design/icons";
 import { LuHouse, LuLogOut } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 
@@ -51,23 +51,25 @@ const HeaderLayout = (prop: HeaderProp) => {
     },
     {
       key: "userId",
-      icon: <FaRegUser />,
       label: (
         <Flex gap={10} align="center">
+            <FaRegUser color="#000" />
           <Typography.Text>Mã người dụng:</Typography.Text>
           <Typography.Text>{user?.userId}</Typography.Text>
         </Flex>
       ),
+      disabled: true
     },
     {
       key: "email",
-      icon: <MdOutlineEmail />,
       label: (
         <Flex gap={10} align="center">
+          <MdOutlineEmail color="#000" />
           <Typography.Text>Email:</Typography.Text>
           <Typography.Text>{user?.email}</Typography.Text>
         </Flex>
       ),
+      disabled: true,
     },
     {
       key: "2",
@@ -85,7 +87,6 @@ const HeaderLayout = (prop: HeaderProp) => {
       onClick: () => logoutMutation.mutate(),
     },
   ];
-  console.log(user);
   return (
     <div className="sticky top-0 z-10" style={wrapperStyle}>
       <Header style={headerStyle}>
@@ -114,7 +115,7 @@ const HeaderLayout = (prop: HeaderProp) => {
               shape="square"
               size="large"
               src={user?.avatarUrl || undefined}
-              className="bg-green-900!"
+              className="bg-green-900! cursor-pointer"
             >
               {user?.name?.charAt(0)}
             </Avatar>

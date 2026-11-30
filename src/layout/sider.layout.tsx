@@ -1,9 +1,47 @@
 import Sider from "antd/es/layout/Sider";
 import { LAYOUT_CONSTANTS } from "../constants";
 import { siderStyle } from "./styles.layout";
-import { Flex, Image, Typography } from "antd";
+import { Flex, Image, Menu, Typography, type MenuProps } from "antd";
 import logo from "../assets/logo/logo.png";
-const SiderLayout = ({ collapsed }: { collapsed: boolean }) => {
+import type { MenuItemType } from "../types/menu.type";
+import { Link, useLocation } from "react-router-dom";
+
+const SiderLayout = ({
+  collapsed,
+  items,
+}: {
+  collapsed: boolean;
+  items: MenuItemType[];
+}) => {
+  const { pathname } = useLocation();
+  const renderLabel = (label: string, url?: string): React.ReactNode =>
+    url ? <Link to={url}>{label}</Link> : label;
+
+  const toAntdItems = (list: MenuItemType[]): MenuProps["items"] =>
+    list.map(({ key, label, icon, url, children }) => ({
+      key,
+      label: renderLabel(label, url),
+      icon,
+      ...(children && {
+        children: children.map((child) => ({
+          ...("key" in child && { key: child.key }),
+          label: renderLabel(child.label, child.url),
+          icon: child.icon,
+        })),
+      }),
+    }));
+
+  const findActive = (list: MenuItemType[], pathname: string) => {
+    for (const item of list) {
+      if (item.url === pathname)
+        return { selected: item.key, parent: undefined };
+      const child = item.children?.find((c) => c.url === pathname);
+      if (child && "key" in child)
+        return { selected: String(child.key), parent: item.key };
+    }
+    return undefined;
+  };
+  const active = findActive(items, pathname);
   return (
     <Sider
       width={LAYOUT_CONSTANTS.SIDER_WIDTH}
@@ -27,7 +65,14 @@ const SiderLayout = ({ collapsed }: { collapsed: boolean }) => {
           )}
         </Flex>
         <Flex justify="center" align="center">
-          <Typography.Text>Menu</Typography.Text>
+          <Menu
+            defaultSelectedKeys={['1']}
+            mode="inline"
+            inlineCollapsed={collapsed}
+            items={toAntdItems(items)}
+            selectedKeys={active ? [active.selected] : []}
+            defaultOpenKeys={active?.parent ? [active.parent] : []}
+          />
         </Flex>
       </Flex>
     </Sider>
