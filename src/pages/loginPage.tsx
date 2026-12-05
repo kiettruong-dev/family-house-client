@@ -4,15 +4,12 @@ import {
   Divider,
   Flex,
   Form,
-  Image,
   Input,
   Row,
   Typography,
 } from "antd";
 import { CiLock, CiMail } from "react-icons/ci";
 import { FcGoogle } from "react-icons/fc";
-import loginImage from "../assets/image/login.png";
-import loginImageMobile from "../assets/image/login_mobile.png";
 import { useBreakPoint } from "../hooks/useBreakePoint";
 import { useAuth } from "../hooks/useAuth.hook";
 type FieldType = {

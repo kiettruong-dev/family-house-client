@@ -9,4 +9,13 @@ export interface UserProfileType {
     status: string;
     updatedAt: string;
     userId: string;
+    dateOfBirth: string;
+    monthOfBirth: string;
+    yearOfBirth: string;
 };
+export interface UpdateUserProfile {
+    name?: string;
+    email?: string;
+    phone?: string;
+    birthDay?: string;
+}

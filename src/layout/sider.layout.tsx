@@ -5,6 +5,7 @@ import { Flex, Image, Menu, Typography, type MenuProps } from "antd";
 import logo from "../assets/logo/logo.png";
 import type { MenuItemType } from "../types/menu.type";
 import { Link, useLocation } from "react-router-dom";
+import { useBreakPoint } from "../hooks/useBreakePoint";
 
 const SiderLayout = ({
   collapsed,
@@ -14,6 +15,7 @@ const SiderLayout = ({
   items: MenuItemType[];
 }) => {
   const { pathname } = useLocation();
+  const {isLargeDesktop} = useBreakPoint()
   const renderLabel = (label: string, url?: string): React.ReactNode =>
     url ? <Link to={url}>{label}</Link> : label;
 
@@ -44,7 +46,7 @@ const SiderLayout = ({
   const active = findActive(items, pathname);
   return (
     <Sider
-      width={LAYOUT_CONSTANTS.SIDER_WIDTH}
+      width={isLargeDesktop ? LAYOUT_CONSTANTS.SIDER_WIDTH_LARGE : LAYOUT_CONSTANTS.SIDER_WIDTH}
       style={siderStyle}
       collapsible
       collapsed={collapsed}
@@ -66,6 +68,7 @@ const SiderLayout = ({
         </Flex>
         <Flex justify="center" align="center">
           <Menu
+            className="!w-full"
             defaultSelectedKeys={['1']}
             mode="inline"
             inlineCollapsed={collapsed}

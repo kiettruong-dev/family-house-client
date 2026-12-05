@@ -10,5 +10,6 @@ export const APP_URL = {
     BILL: '/bill'
 }
 export const API_URL = {
-    PROFILE: '/users/me'
+    PROFILE: '/users/me',
+    UPDATE_PROFILE: '/users/profile/{id}',
 }
